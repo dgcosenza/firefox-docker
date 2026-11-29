@@ -59,9 +59,9 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 369.9 MB, arm64: 997.4 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/firefox@sha256:dae2ea5b34cbc347aece4417b4969b47febc9a94ba899ad63c4191a0c057b7f9` |
-| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:dae2ea5b34cbc347aece4417b4969b47febc9a94ba899ad63c4191a0c057b7f9` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/firefox@sha256:e33b0fd89036994d009c7fb67ef50b1c36c07e7d7d529671e55fbef3b7d7b7b8` |
+| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:e33b0fd89036994d009c7fb67ef50b1c36c07e7d7d529671e55fbef3b7d7b7b8` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (46 upstream-unfixed) |
 <!-- versions:end -->
