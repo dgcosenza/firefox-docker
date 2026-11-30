@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [161.0] — 2026-11-30
+
+### Automated Daily Build
+- Verified components: Mozilla Firefox `161.0`, Web Desktop `TigerVNC + noVNC + Openbox`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- CVEs resolved since previous scan: `CVE-2026-86139`.
+- Published multi-arch digest (Docker Hub + GHCR): `dgcosenza/firefox@sha256:53ca55f467523b10485e31125f80851bd631cc918b9d49bee507a045eefc891d` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [161.0] — 2026-11-29
 
 ### Automated Daily Build

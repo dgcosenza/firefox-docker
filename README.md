@@ -59,11 +59,11 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 369.9 MB, arm64: 997.4 MB` |
-| Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/firefox@sha256:e33b0fd89036994d009c7fb67ef50b1c36c07e7d7d529671e55fbef3b7d7b7b8` |
-| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:e33b0fd89036994d009c7fb67ef50b1c36c07e7d7d529671e55fbef3b7d7b7b8` |
+| Last verified build (UTC) | `2026-11-30` |
+| Published multi-arch digest | `dgcosenza/firefox@sha256:53ca55f467523b10485e31125f80851bd631cc918b9d49bee507a045eefc891d` |
+| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:53ca55f467523b10485e31125f80851bd631cc918b9d49bee507a045eefc891d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (46 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (45 upstream-unfixed) |
 <!-- versions:end -->
 
 ---
