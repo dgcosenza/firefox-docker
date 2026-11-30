@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/firefox-docker?logo=github)](https://github.com/dgcosenza/firefox-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/firefox?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/firefox)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/firefox/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/firefox)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/firefox-docker/pkgs/container/firefox)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/firefox-docker/pkgs/container/firefox)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/firefox-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-MPL--2.0-green?logo=opensourceinitiative&logoColor=white)](https://www.mozilla.org/en-US/MPL/2.0/)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/firefox-docker?logo=github)](https://github.com/dgcosenza/firefox-docker/issues)
@@ -33,6 +33,7 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 
 - **Docker Hub:** [`dgcosenza/firefox`](https://hub.docker.com/r/dgcosenza/firefox)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/firefox`](https://github.com/dgcosenza/firefox-docker/pkgs/container/firefox) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/firefox`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/firefox-docker`](https://github.com/dgcosenza/firefox-docker)
 - **Upstream Application:** Official [Mozilla Firefox](https://www.mozilla.org/firefox/) Debian APT repository (`packages.mozilla.org`, MPL-2.0)
 - **Packaging License:** MIT (see [`LICENSE`](https://github.com/dgcosenza/firefox-docker/blob/main/LICENSE) and [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/firefox-docker/blob/main/THIRD-PARTY-NOTICES.md))
@@ -62,6 +63,7 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/firefox@sha256:53ca55f467523b10485e31125f80851bd631cc918b9d49bee507a045eefc891d` |
 | GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:53ca55f467523b10485e31125f80851bd631cc918b9d49bee507a045eefc891d` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/firefox@sha256:53ca55f467523b10485e31125f80851bd631cc918b9d49bee507a045eefc891d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (45 upstream-unfixed) |
 <!-- versions:end -->
