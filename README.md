@@ -33,7 +33,7 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 
 - **Docker Hub:** [`dgcosenza/firefox`](https://hub.docker.com/r/dgcosenza/firefox)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/firefox`](https://github.com/dgcosenza/firefox-docker/pkgs/container/firefox) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/firefox`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/firefox`](https://gitlab.com/dgcosenza/containers/container_registry/13089861) (identical signed digest)
 - **Source Repository:** [`dgcosenza/firefox-docker`](https://github.com/dgcosenza/firefox-docker)
 - **Upstream Application:** Official [Mozilla Firefox](https://www.mozilla.org/firefox/) Debian APT repository (`packages.mozilla.org`, MPL-2.0)
 - **Packaging License:** MIT (see [`LICENSE`](https://github.com/dgcosenza/firefox-docker/blob/main/LICENSE) and [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/firefox-docker/blob/main/THIRD-PARTY-NOTICES.md))
@@ -72,6 +72,8 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 
 ## Supported Tags
 
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/firefox`), **GHCR** (`ghcr.io/dgcosenza/firefox`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/firefox`).
+
 | Tag | Policy | Description |
 | --- | --- | --- |
 | `<version>-<YYYYMMDD>` (e.g. `161.0-20261124`) | **Immutable** | Date-stamped daily rebuild pinning the Firefox release and UTC build date. |
@@ -94,7 +96,7 @@ image: dgcosenza/firefox:latest@sha256:<digest>
 | `linux/amd64` | **Published & natively tested** | Built, smoke-tested, Dive-gated, Syft/Trivy/Grype-scanned, and Cosign-signed on native x86_64 CI runners. |
 | `linux/arm64` | **Published & natively tested** | Built, smoke-tested, Dive-gated, Syft/Trivy/Grype-scanned, and Cosign-signed on native ARM64 CI runners. |
 
-Identical multi-arch OCI manifest digests are published to **Docker Hub** and **GHCR** (`ghcr.io/dgcosenza/*`), accompanied by automated signed [GitHub Releases](https://github.com/dgcosenza/firefox-docker/releases).
+Identical multi-arch OCI manifest digests are published to **Docker Hub** (`dgcosenza/firefox`), **GHCR** (`ghcr.io/dgcosenza/firefox`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/firefox`), accompanied by automated signed [GitHub Releases](https://github.com/dgcosenza/firefox-docker/releases).
 ---
 
 ## Quick Start
@@ -174,7 +176,7 @@ Verifies the local HTTPS reverse proxy on port `3001` responds with HTTP `200`, 
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -189,6 +191,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/firefox-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/firefox:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/firefox-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/firefox:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations and SLSA Build Provenance
@@ -247,7 +255,7 @@ docker buildx build \
 2. **No-cache rebuild:** Rebuilds `linux/amd64` with `--no-cache` on schedule, upgrades all Debian 13 packages (`apt-get update && apt-get -y upgrade`), verifies Mozilla's APT GPG fingerprint, installs latest Firefox, and generates an **SPDX SBOM** (`sbom.spdx.json`) and provenance artifact.
 3. **Vulnerability fix and gate:** Runs **Trivy** (table, JSON, SARIF upload, blocking `--ignore-unfixed` gate) and **Grype** (blocking `--only-fixed` gate, severity cutoff `negligible`), diffs findings against the previous scan, and retains reports for 90 days.
 4. **Smoke test:** Executes [`tests/smoke.sh`](https://github.com/dgcosenza/firefox-docker/blob/main/tests/smoke.sh) to verify Firefox version, `tini` PID 1, non-root `abc` desktop processes, Basic Auth enforcement on `:3001` (401 unauthenticated, 200 authenticated), and a negative closed-port healthcheck test.
-5. **Publish:** On non-PR builds when Docker Hub secrets are configured, pushes `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>` tags to Docker Hub and records the immutable digest.
+5. **Publish:** On non-PR builds when Docker Hub secrets are configured, publishes identical Cosign-signed `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>` tags to Docker Hub, GHCR, and GitLab Container Registry and records the immutable digest.
 6. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` with `[skip ci]` when content changes, then syncs the Docker Hub overview via `peter-evans/dockerhub-description`.
 7. **Failure alerting:** On failure, CI opens or updates a single GitHub issue labeled `ci-failure` with the failing job and run link, and auto-closes it on the next green run.
 
