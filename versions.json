@@ -11,8 +11,8 @@
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "369.8",
-    "arm64": "996.8"
+    "amd64": "372.8",
+    "arm64": "1004.8"
   },
   "signed": true,
   "slsa_provenance": true,
@@ -24,10 +24,10 @@
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-03",
-  "built_at_utc": "2026-12-03T04:18:43Z",
-  "image_digest": "dgcosenza/firefox@sha256:e5a4bb071643c069bdd8c7eaa259c86658c78dbac6304c29f112428a29e9ca21",
-  "ghcr_digest": "ghcr.io/dgcosenza/firefox@sha256:e5a4bb071643c069bdd8c7eaa259c86658c78dbac6304c29f112428a29e9ca21",
+  "build_date": "2026-12-04",
+  "built_at_utc": "2026-12-04T05:34:00Z",
+  "image_digest": "dgcosenza/firefox@sha256:4356f3fed471cf272c0de1686708fd1cfa4870561f17a322ee969bf727a64b34",
+  "ghcr_digest": "ghcr.io/dgcosenza/firefox@sha256:4356f3fed471cf272c0de1686708fd1cfa4870561f17a322ee969bf727a64b34",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2022-4055",

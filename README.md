@@ -59,16 +59,13 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 | Web Desktop | `TigerVNC + noVNC + Openbox` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Uncompressed size (per arch) | `amd64: 369.8 MB, arm64: 996.8 MB` |
-| Last verified build (UTC) | `2026-12-03` |
-| Published multi-arch digest | `dgcosenza/firefox@sha256:e5a4bb071643c069bdd8c7eaa259c86658c78dbac6304c29f112428a29e9ca21` |
-| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:e5a4bb071643c069bdd8c7eaa259c86658c78dbac6304c29f112428a29e9ca21` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/firefox@sha256:e5a4bb071643c069bdd8c7eaa259c86658c78dbac6304c29f112428a29e9ca21` |
+| Uncompressed size (per arch) | `amd64: 372.8 MB, arm64: 1004.8 MB` |
+| Last verified build (UTC) | `2026-12-04` |
+| Published multi-arch digest | `dgcosenza/firefox@sha256:4356f3fed471cf272c0de1686708fd1cfa4870561f17a322ee969bf727a64b34` |
+| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:4356f3fed471cf272c0de1686708fd1cfa4870561f17a322ee969bf727a64b34` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/firefox@sha256:4356f3fed471cf272c0de1686708fd1cfa4870561f17a322ee969bf727a64b34` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (46 upstream-unfixed) |
-
-**Recent upstream changes:**
-- Mozilla Firefox updated from 161.0 to 161.0.1.
 <!-- versions:end -->
 
 ---
