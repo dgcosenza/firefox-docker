@@ -5,15 +5,12 @@ ARG FIREFOX_VERSION=161.0~build1
 ARG NOVNC_VERSION=1.7.0
 ARG NOVNC_SHA256=b1003a11b6e6e8d8f7f5e5586daae7f8ca651d8aee0aa155ff9ac841c48f52c6
 
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG FIREFOX_VERSION
 ARG NOVNC_VERSION
 ARG NOVNC_SHA256
-ARG BUILD_DATE=unknown
-ARG IMAGE_REVISION=""
-ARG IMAGE_SOURCE="https://github.com/dgcosenza/firefox-docker"
 ARG DEBIAN_FRONTEND=noninteractive
 
 # Upgrade Debian 13 (trixie-slim), verify Mozilla's official APT GPG fingerprint,
@@ -70,6 +67,19 @@ RUN set -eux; \
 
 COPY defaults/ /defaults/
 COPY --chmod=0755 scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG FIREFOX_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/firefox-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ENV PUID=1000 \
     PGID=1000 \
