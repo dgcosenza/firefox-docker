@@ -19,7 +19,7 @@ trap cleanup EXIT
 # 1. Verify official Mozilla Firefox binary version
 FF_VER="$(docker run --rm --entrypoint firefox "$IMAGE" --version)"
 echo "Firefox binary: ${FF_VER}"
-printf '%s' "$FF_VER" | grep -qE 'Mozilla Firefox [0-9]+\.[0-9]+'
+grep -qE 'Mozilla Firefox [0-9]+\.[0-9]+' <<< "$FF_VER"
 
 # 2. Boot container with Basic Auth enabled and no-new-privileges
 SMOKE_USER="testuser"
@@ -61,7 +61,7 @@ fi
 # 3. Wait for HTTPS :3001 to return 401 (Basic Auth enforced)
 READY=0
 for _ in $(seq 1 30); do
-  if ! docker ps -q --filter "name=^/${NAME}$" | grep -q .; then
+  if [ -z "$(docker ps -q --filter "name=^/${NAME}$")" ]; then
     echo "ERROR: firefox container exited prematurely:" >&2
     docker logs "$NAME" >&2 || true
     exit 1
@@ -86,12 +86,17 @@ test "$AUTH_CODE" = "200"
 # 5. Verify tini PID 1 and non-root abc processes (Xtigervnc, openbox, websockify, nginx worker)
 PID1_COMM="$(docker exec "$NAME" cat /proc/1/comm)"
 test "$PID1_COMM" = "tini"
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+Xtigervnc$'
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+openbox$'
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+nginx$'
+docker exec "$NAME" ps -eo user,comm | grep -E '^abc[[:space:]]+Xtigervnc$' >/dev/null
+docker exec "$NAME" ps -eo user,comm | grep -E '^abc[[:space:]]+openbox$' >/dev/null
+docker exec "$NAME" ps -eo user,comm | grep -E '^abc[[:space:]]+nginx$' >/dev/null
 
 # 6. Run exact healthcheck command and verify negative closed-port check fails
-docker exec "$NAME" sh -c "curl -sk -o /dev/null -w '%{http_code}' --max-time 5 https://127.0.0.1:3001/ | grep -qE '^(200|301|302|401)$'"
+
+# Verify end-to-end healthcheck script and ECDSA P-384 TLS certificate
+docker exec "$NAME" /usr/local/bin/healthcheck.sh
+CERT_TEXT="$(docker exec "$NAME" openssl x509 -in /config/ssl/cert.pem -noout -text)"
+grep -q "secp384r1" <<< "$CERT_TEXT"
+
 if docker exec "$NAME" sh -c "curl -sk -o /dev/null -w '%{http_code}' --max-time 3 https://127.0.0.1:59999/ | grep -qE '^(200|301|302|401)$'"; then
   echo "ERROR: healthcheck unexpectedly passed on closed port 59999" >&2
   exit 1
