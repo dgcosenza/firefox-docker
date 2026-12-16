@@ -3,31 +3,31 @@
   "upstream_name": "Mozilla Firefox (packages.mozilla.org)",
   "upstream_license": "MPL-2.0",
   "packaging_license": "MIT",
-  "upstream_version": "162.0",
+  "upstream_version": "162.0.1",
   "upstream_commit": "",
-  "changelog_version": "162.0",
+  "changelog_version": "162.0.1",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "370.5",
+    "amd64": "370.7",
     "arm64": "993.4"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "Mozilla Firefox": "162.0",
+    "Mozilla Firefox": "162.0.1",
     "Web Desktop": "TigerVNC + noVNC + Openbox",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-14",
-  "built_at_utc": "2026-12-14T21:35:55Z",
-  "image_digest": "dgcosenza/firefox@sha256:99dc6b21ee4c1ca2e6d388b85ed2e063c7ec5026362875c4ff40d757623676fd",
-  "ghcr_digest": "ghcr.io/dgcosenza/firefox@sha256:99dc6b21ee4c1ca2e6d388b85ed2e063c7ec5026362875c4ff40d757623676fd",
+  "build_date": "2026-12-16",
+  "built_at_utc": "2026-12-16T00:44:36Z",
+  "image_digest": "dgcosenza/firefox@sha256:eb92e012b982b4e54a78e02900b316414a90e2b281168db394afe9e9116863d9",
+  "ghcr_digest": "ghcr.io/dgcosenza/firefox@sha256:eb92e012b982b4e54a78e02900b316414a90e2b281168db394afe9e9116863d9",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2022-4055",
@@ -71,6 +71,7 @@
     "CVE-2026-86144",
     "CVE-2026-88806",
     "CVE-2026-88807",
+    "CVE-2026-91094",
     "CVE-2026-9538",
     "CVE-2026-97687",
     "CVE-2026-97689"
