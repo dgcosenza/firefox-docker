@@ -61,12 +61,15 @@ A lean, hardened **Mozilla Firefox** web desktop container on **Debian 13 (`trix
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 370.7 MB, arm64: 993.4 MB` |
-| Last verified build (UTC) | `2026-12-18` |
-| Published multi-arch digest | `dgcosenza/firefox@sha256:478d8e847a9e68f2374f741871591a3075bdc7a480e6322f5616d85a19725499` |
-| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:478d8e847a9e68f2374f741871591a3075bdc7a480e6322f5616d85a19725499` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/firefox@sha256:478d8e847a9e68f2374f741871591a3075bdc7a480e6322f5616d85a19725499` |
+| Last verified build (UTC) | `2026-12-19` |
+| Published multi-arch digest | `dgcosenza/firefox@sha256:8130f6d644a7ffb78936432a247bd62ed0bc02029feac32837ca231a54cc5916` |
+| GHCR mirror | `ghcr.io/dgcosenza/firefox@sha256:8130f6d644a7ffb78936432a247bd62ed0bc02029feac32837ca231a54cc5916` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/firefox@sha256:8130f6d644a7ffb78936432a247bd62ed0bc02029feac32837ca231a54cc5916` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (47 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (49 upstream-unfixed) |
+
+**Recent upstream changes:**
+- Refreshed debian:trixie-slim base image digest.
 <!-- versions:end -->
 
 ---
