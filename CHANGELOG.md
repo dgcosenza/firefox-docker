@@ -7,16 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
-## [162.0.1] — 2026-12-21
+## [162.0.2] — 2026-12-21
 
 ### Automated Daily Build
-- Verified components: Mozilla Firefox `162.0.1`, Web Desktop `TigerVNC + noVNC + Openbox`, Base OS `Debian 13.8 (trixie-slim)`.
+- Verified components: Mozilla Firefox `162.0.2`, Web Desktop `TigerVNC + noVNC + Openbox`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
 - Upstream changes:
-  - Refreshed debian:trixie-slim base image digest.
+  - Mozilla Firefox updated from 162.0.1 to 162.0.2.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (49 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/firefox@sha256:356b44dbf4d742d9c360d57f9d49e8a643ed28031c3943863ba4f60080566ad7` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/firefox@sha256:155be042682b58f80de475d336fe468b0417950861061e068afc1378a2dc3644` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [162.0.1] — 2026-12-20
