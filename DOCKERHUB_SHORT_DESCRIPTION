@@ -1,1 +1,1 @@
-Web-accessible official Mozilla Firefox on Debian 13 (TigerVNC + noVNC + HTTPS), 0 fixable CVEs.
+Isolated Mozilla Firefox browser in a container via noVNC web desktop. Debian 13, 0 fixable CVEs.
